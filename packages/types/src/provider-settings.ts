@@ -58,6 +58,7 @@ export const dynamicProviders = [
 	"requesty",
 	"unbound",
 	"glama",
+	"poe",
 ] as const
 
 export type DynamicProvider = (typeof dynamicProviders)[number]
@@ -483,9 +484,10 @@ const vercelAiGatewaySchema = baseProviderSettingsSchema.extend({
 	vercelAiGatewayModelId: z.string().optional(),
 })
 
-const poeSchema = apiModelIdProviderModelSchema.extend({
+const poeSchema = baseProviderSettingsSchema.extend({
 	poeApiKey: z.string().optional(),
 	poeModelId: z.string().optional(),
+	poeBaseUrl: z.string().optional(),
 })
 
 const defaultSchema = z.object({
@@ -620,6 +622,7 @@ export const modelIdKeys = [
 	"deepInfraModelId",
 	"kilocodeModel",
 	"ovhCloudAiEndpointsModelId", // kilocode_change
+	"poeModelId",
 ] as const satisfies readonly (keyof ProviderSettings)[]
 
 export type ModelIdKey = (typeof modelIdKeys)[number]
@@ -676,6 +679,7 @@ export const modelIdKeysByProvider: Record<TypicalProvider, ModelIdKey> = {
 	kilocode: "kilocodeModel",
 	"virtual-quota-fallback": "apiModelId",
 	ovhcloud: "ovhCloudAiEndpointsModelId", // kilocode_change
+	poe: "poeModelId",
 }
 
 /**

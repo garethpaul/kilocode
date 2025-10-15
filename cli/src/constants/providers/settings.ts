@@ -753,6 +753,9 @@ export const getProviderSettings = (provider: ProviderName, config: ProviderSett
 				createFieldConfig("vercelAiGatewayModelId", config, "gpt-4o"),
 			]
 
+		case "poe":
+			return [createFieldConfig("poeApiKey", config)]
+
 		case "virtual-quota-fallback":
 			return [
 				{
@@ -831,6 +834,7 @@ export const PROVIDER_DEFAULT_MODELS: Record<ProviderName, string> = {
 	roo: "gpt-4o",
 	"vercel-ai-gateway": "gpt-4o",
 	"virtual-quota-fallback": "gpt-4o",
+	poe: "gpt-4o",
 	"human-relay": "human",
 	"fake-ai": "fake-model",
 }

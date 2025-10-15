@@ -456,6 +456,11 @@ function getSelectedModel({
 			const info = routerModels.ovhcloud[id]
 			return { id, info }
 		}
+		case "poe": {
+			const id = apiConfiguration.poeModelId ?? "GPT-4o"
+			const info = routerModels.poe?.[id]
+			return { id, info }
+		}
 		// kilocode_change end
 		// case "anthropic":
 		// case "human-relay":

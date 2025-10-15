@@ -16,6 +16,7 @@ export type RouterName =
 	| "io-intelligence"
 	| "deepinfra"
 	| "vercel-ai-gateway"
+	| "poe"
 
 /**
  * ModelInfo interface - mirrors the one from packages/types/src/model.ts
@@ -133,7 +134,7 @@ export const PROVIDER_MODEL_FIELD: Record<ProviderName, string | null> = {
 	"gemini-cli": null,
 	"virtual-quota-fallback": null,
 	huggingface: null,
-	poe: null,
+	poe: "poeModelId",
 }
 
 /**
@@ -195,6 +196,7 @@ export const DEFAULT_MODEL_IDS: Partial<Record<ProviderName, string>> = {
 	sambanova: "Meta-Llama-3.1-8B-Instruct",
 	featherless: "deepseek-ai/DeepSeek-V3-0324",
 	deepinfra: "deepseek-ai/DeepSeek-R1-0528",
+	poe: "GPT-4o",
 }
 
 /**
@@ -262,6 +264,8 @@ export function getModelIdKey(provider: ProviderName): string {
 			return "ioIntelligenceModelId"
 		case "vercel-ai-gateway":
 			return "vercelAiGatewayModelId"
+		case "poe":
+			return "poeModelId"
 		default:
 			return "apiModelId"
 	}
