@@ -49,6 +49,7 @@ export type RouterModels = Record<RouterName, ModelRecord>
  */
 export const PROVIDER_TO_ROUTER_NAME: Record<ProviderName, RouterName | null> = {
 	kilocode: "kilocode-openrouter",
+	poe: "poe",
 	openrouter: "openrouter",
 	ollama: "ollama",
 	lmstudio: "lmstudio",
@@ -132,6 +133,7 @@ export const PROVIDER_MODEL_FIELD: Record<ProviderName, string | null> = {
 	"gemini-cli": null,
 	"virtual-quota-fallback": null,
 	huggingface: null,
+	poe: null,
 }
 
 /**

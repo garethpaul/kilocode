@@ -452,6 +452,13 @@ export const FIELD_REGISTRY: Record<string, FieldMetadata> = {
 		placeholder: "Enter model ID...",
 	},
 
+	// Poe fields
+	poeApiKey: {
+		label: "API Key",
+		type: "password",
+		placeholder: "Enter Poe API key...",
+	},
+
 	// Virtual Quota Fallback fields
 	profiles: {
 		label: "Profiles Configuration",
